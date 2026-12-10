@@ -1,35 +1,8 @@
 import rawData from '@/data/periodicTableData.json';
 import type { PeriodicTableData } from '@/types/type';
+import type { Block, CategoryKey, ChemicalElement, Phase } from './periodic';
 
-export const CATEGORY_KEYS = [
-  'alkali',
-  'alkaline',
-  'transition',
-  'post',
-  'metalloid',
-  'nonmetal',
-  'halogen',
-  'noble',
-  'lanthanoid',
-  'actinoid',
-  'unknown',
-] as const;
-
-export type CategoryKey = (typeof CATEGORY_KEYS)[number];
-
-export const CATEGORY_LABELS: Record<CategoryKey, string> = {
-  alkali: 'Alkali metal',
-  alkaline: 'Alkaline earth metal',
-  transition: 'Transition metal',
-  post: 'Post-transition metal',
-  metalloid: 'Metalloid',
-  nonmetal: 'Nonmetal',
-  halogen: 'Halogen',
-  noble: 'Noble gas',
-  lanthanoid: 'Lanthanoid',
-  actinoid: 'Actinoid',
-  unknown: 'Unknown',
-};
+export * from './periodic';
 
 /** The data labels Al, Ga, In, Sn, Tl, Pb and Bi as plain "metal": they are post-transition metals. */
 const GROUP_BLOCK_TO_CATEGORY: Record<string, CategoryKey> = {
@@ -45,49 +18,6 @@ const GROUP_BLOCK_TO_CATEGORY: Record<string, CategoryKey> = {
   lanthanoid: 'lanthanoid',
   actinoid: 'actinoid',
 };
-
-export type Phase = 'Solid' | 'Liquid' | 'Gas';
-export type Block = 's' | 'p' | 'd' | 'f';
-
-export interface ChemicalElement {
-  number: number;
-  symbol: string;
-  name: string;
-  /** Standard atomic weight as a number, e.g. 55.845. */
-  atomicMass: number;
-  /** Atomic weight as published, with its uncertainty, e.g. "55.845(2)". */
-  atomicMassLabel: string;
-  category: CategoryKey;
-  group: number;
-  period: number;
-  /** Column (1–18) and row (1–7, then 9–10 for the f-block) in the standard layout. */
-  column: number;
-  row: number;
-  block: Block;
-  /** State at room temperature. */
-  phase: Phase;
-  /** Kelvin; null where no value is known. */
-  meltingPoint: number | null;
-  boilingPoint: number | null;
-  /** As published: g/L for gases, g/cm³ otherwise. See densityUnit. */
-  density: number | null;
-  densityUnit: 'g/L' | 'g/cm³';
-  electronegativity: number | null;
-  electronAffinity: number | null;
-  electronConfiguration: string;
-  electronConfigurationSemantic: string;
-  /** Electrons per shell, innermost first. */
-  shells: number[];
-  discoveredBy: string | null;
-  namedBy: string | null;
-  /** A year, or a label such as "Ancient". */
-  yearDiscovered: number | string | null;
-  appearance: string | null;
-  summary: string;
-  source: string;
-  image: { url: string; title: string; attribution: string } | null;
-  oxidationStates: string;
-}
 
 const data = rawData as unknown as PeriodicTableData;
 
@@ -147,10 +77,4 @@ export function findElement(query: string | number): ChemicalElement | undefined
   const q = query.trim().toLowerCase();
   if (/^\d+$/.test(q)) return byNumber.get(Number(q));
   return bySymbol.get(q) ?? byName.get(q);
-}
-
-/** Density in g/cm³ for every element, so gases and solids can be compared on one scale. */
-export function densityInGramsPerCm3(e: ChemicalElement): number | null {
-  if (e.density === null) return null;
-  return e.densityUnit === 'g/L' ? e.density / 1000 : e.density;
 }

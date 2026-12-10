@@ -1,30 +1,32 @@
-'use client';
-
-import { useState } from 'react';
-import periodicTableData from '@/data/periodicTableData.json';
-import { ElementData, PeriodicTableData } from '@/types/type';
-import PeriodicTableCard from './components/PeriodicTableCard';
-import PeriodicTable from './components/PeriodicTable';
+import type { Metadata } from 'next';
 import { SiteHeader } from '@/components/layout/SiteHeader';
+import { SiteFooter } from '@/components/layout/SiteFooter';
+import { PeriodicExplorer } from '@/components/explorer/PeriodicExplorer';
+import { ELEMENTS } from '@/lib/elements';
 
-function PeriodicTablePage() {
-  const data: PeriodicTableData = periodicTableData;
-  const [selectedElement, setSelectedElement] = useState<ElementData | null>(null);
+export const metadata: Metadata = {
+  title: 'Table',
+  description:
+    'All 118 elements, coloured by category, state, electronegativity, density or year of discovery.',
+};
+
+export default function PeriodicTablePage() {
   return (
-    <div className="bg-periodicBackground-dark min-h-screen w-full flex flex-col">
+    <>
       <SiteHeader />
-      <div className="flex flex-grow p-10">
-        {/* Periodic Table */}
-        <div className="w-3/4 flex flex-grow justify-center pr-8">
-          <PeriodicTable data={data} setSelectedElement={setSelectedElement} />
+      <main className="container py-8 sm:py-10">
+        <div className="mb-6 max-w-2xl">
+          <h1 className="font-display text-3xl font-semibold tracking-tight sm:text-4xl">
+            The periodic table
+          </h1>
+          <p className="mt-2 text-muted">
+            Recolour it by any property, turn up the temperature, or search for an element.
+            <span className="hidden lg:inline"> Arrow keys move between elements.</span>
+          </p>
         </div>
-        {/* Element Details */}
-        <div className="w-1/4">
-          <PeriodicTableCard selectedElement={selectedElement} />
-        </div>
-      </div>
-    </div>
+        <PeriodicExplorer elements={ELEMENTS} />
+      </main>
+      <SiteFooter />
+    </>
   );
 }
-
-export default PeriodicTablePage;

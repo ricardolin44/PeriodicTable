@@ -3,6 +3,7 @@ import { ArrowRight, Atom, MonitorSmartphone, Palette, Thermometer } from 'lucid
 import { SiteHeader } from '@/components/layout/SiteHeader';
 import { SiteFooter } from '@/components/layout/SiteFooter';
 import { HeroAtom, type AtomSummary } from '@/components/home/HeroAtom';
+import { PeriodicExplorer } from '@/components/explorer/PeriodicExplorer';
 import { ELEMENTS } from '@/lib/elements';
 
 const FACTS = [
@@ -73,13 +74,13 @@ export default function Home() {
                 className="grid animate-fade-up gap-3 sm:flex sm:flex-wrap"
                 style={{ animationDelay: '240ms' }}
               >
-                <Link
-                  href="/periodic-table"
+                <a
+                  href="#table"
                   className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-accent px-6 font-semibold text-accent-fg transition-opacity hover:opacity-90"
                 >
                   Explore the table
                   <ArrowRight aria-hidden="true" className="h-4 w-4" />
-                </Link>
+                </a>
                 <a
                   href="#features"
                   className="inline-flex min-h-[48px] items-center justify-center rounded-full border border-line px-6 font-medium text-fg transition-colors hover:bg-fg/5"
@@ -104,6 +105,36 @@ export default function Home() {
             <div className="animate-fade-up" style={{ animationDelay: '200ms' }}>
               <HeroAtom atoms={atoms} />
             </div>
+          </div>
+        </section>
+
+        <section
+          id="table"
+          aria-labelledby="table-title"
+          className="scroll-mt-16 border-t border-line/70"
+        >
+          <div className="container py-14 sm:py-20">
+            <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+              <div className="max-w-2xl">
+                <h2
+                  id="table-title"
+                  className="font-display text-3xl font-semibold tracking-tight sm:text-4xl"
+                >
+                  The table
+                </h2>
+                <p className="mt-3 text-lg text-muted">
+                  Recolour it by any property, turn up the temperature, or search for an element.
+                </p>
+              </div>
+              <Link
+                href="/periodic-table"
+                className="inline-flex shrink-0 items-center gap-1.5 text-sm font-medium text-accent hover:underline"
+              >
+                Open full screen
+                <ArrowRight aria-hidden="true" className="h-4 w-4" />
+              </Link>
+            </div>
+            <PeriodicExplorer elements={ELEMENTS} />
           </div>
         </section>
 

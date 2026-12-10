@@ -77,29 +77,3 @@ export interface ElementData {
 export interface PeriodicTableData {
   [key: string]: ElementData;
 }
-
-type Group = {
-  label: string;
-  row: number;
-  column: number;
-  notation: string;
-};
-
-type Period = {
-  label: string;
-  row: number;
-  column: number;
-};
-
-type Card = {
-  label: string;
-  row: number;
-  column: number;
-  range: string;
-};
-
-export type PeriodicTableLabel = {
-  groups: Group[];
-  periods: Period[];
-  cards: Card[];
-};

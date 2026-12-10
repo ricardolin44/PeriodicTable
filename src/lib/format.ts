@@ -10,12 +10,18 @@ export function convertKelvin(kelvin: number, unit: TemperatureUnit): number {
 
 const NO_VALUE = '—';
 
-const numberFormat = new Intl.NumberFormat('en-US', { maximumFractionDigits: 1 });
+const numberFormats = [0, 1].map(
+  digits => new Intl.NumberFormat('en-US', { maximumFractionDigits: digits })
+);
 
 /** "1,811 K", "1,537.9 °C" or "—" when the value is unknown. */
-export function formatTemperature(kelvin: number | null, unit: TemperatureUnit): string {
+export function formatTemperature(
+  kelvin: number | null,
+  unit: TemperatureUnit,
+  digits: 0 | 1 = 1
+): string {
   if (kelvin === null || Number.isNaN(kelvin)) return NO_VALUE;
-  return `${numberFormat.format(convertKelvin(kelvin, unit))} ${unit}`;
+  return `${numberFormats[digits].format(convertKelvin(kelvin, unit))} ${unit}`;
 }
 
 export function formatDensity(value: number | null, unit: string): string {

@@ -19,18 +19,18 @@
     --accent-fg: 255 255 255;
     --dot: 37 99 235;
 
-    /* Element categories: darker shades so text keeps 4.5:1 contrast on light backgrounds. */
-    --cat-alkali: 220 38 38;
-    --cat-alkaline: 234 88 12;
-    --cat-transition: 161 98 7;
-    --cat-post: 77 124 15;
-    --cat-metalloid: 5 150 105;
-    --cat-nonmetal: 14 116 144;
-    --cat-halogen: 37 99 235;
+    /* Element categories: deep shades so symbols keep 4.5:1 contrast on their pale tint. */
+    --cat-alkali: 185 28 28;
+    --cat-alkaline: 154 52 18;
+    --cat-transition: 133 77 14;
+    --cat-post: 63 98 18;
+    --cat-metalloid: 6 95 70;
+    --cat-nonmetal: 21 94 117;
+    --cat-halogen: 29 78 216;
     --cat-noble: 79 70 229;
-    --cat-lanthanoid: 219 39 119;
-    --cat-actinoid: 147 51 234;
-    --cat-unknown: 100 116 139;
+    --cat-lanthanoid: 157 23 77;
+    --cat-actinoid: 126 34 206;
+    --cat-unknown: 71 85 105;
 
     color-scheme: light;
   }
@@ -104,10 +104,94 @@
     background-size: 28px 28px;
   }
 
+  /* Fades the right edge of a row that scrolls sideways, as a hint that it does. */
+  .fade-right {
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 2.5rem), transparent);
+    mask-image: linear-gradient(to right, #000 calc(100% - 2.5rem), transparent);
+  }
+
   .scrollbar-none {
     scrollbar-width: none;
   }
   .scrollbar-none::-webkit-scrollbar {
     display: none;
+  }
+}
+
+/*
+ * Periodic table cells. Sizes follow each table's own width (container query
+ * units), not the screen, so the same table works full width or beside a panel.
+ */
+@layer components {
+  .pt-cell {
+    background-color: var(--cell-bg);
+    border: 1px solid var(--cell-border);
+    color: var(--cell-secondary);
+  }
+  .pt-cell .pt-sym {
+    color: var(--cell-fg);
+  }
+
+  /* Standard layout: 18 groups across. */
+  .pt-standard {
+    container: pt-standard / inline-size;
+  }
+  .pt-standard-grid {
+    display: grid;
+    grid-template-columns: clamp(0.75rem, 1.5cqi, 1.5rem) repeat(18, minmax(0, 1fr));
+    gap: clamp(2px, 0.4cqi, 5px);
+  }
+  .pt-standard .pt-cell {
+    aspect-ratio: 1 / 1.12;
+    padding: clamp(2px, 0.42cqi, 6px);
+    border-radius: clamp(4px, 0.62cqi, 9px);
+  }
+  .pt-standard .pt-num {
+    font-size: clamp(8px, 0.82cqi, 11px);
+  }
+  .pt-standard .pt-sym {
+    font-size: clamp(12px, 1.9cqi, 26px);
+  }
+  .pt-standard .pt-extra {
+    display: none;
+    font-size: clamp(7px, 0.7cqi, 10px);
+  }
+  .pt-standard .pt-label {
+    font-size: clamp(8px, 0.8cqi, 11px);
+  }
+  @container pt-standard (min-width: 46rem) {
+    .pt-standard .pt-extra[data-kind='value'] {
+      display: block;
+    }
+  }
+  @container pt-standard (min-width: 60rem) {
+    .pt-standard .pt-extra[data-kind='name'] {
+      display: block;
+    }
+  }
+
+  /* Phone layout: turned sideways, 7 periods across. */
+  .pt-sideways {
+    container: pt-sideways / inline-size;
+  }
+  .pt-sideways .pt-cell {
+    height: 3rem;
+    padding: 4px 5px;
+    border-radius: 8px;
+  }
+  .pt-sideways .pt-num {
+    font-size: 9px;
+  }
+  .pt-sideways .pt-sym {
+    font-size: 15px;
+  }
+  .pt-sideways .pt-extra {
+    display: none;
+    font-size: 8px;
+  }
+  @container pt-sideways (min-width: 20rem) {
+    .pt-sideways .pt-extra[data-kind='value'] {
+      display: block;
+    }
   }
 }
