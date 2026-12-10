@@ -154,8 +154,8 @@ const PHASE_NAMES: Record<PhaseAt, string> = {
 
 const EN_RANGE = [0.79, 3.98] as const;
 const YEAR_RANGE = [1650, 2010] as const;
-/** log10 of g/cm³: hydrogen (0.00009) to hassium (40.7). */
-const DENSITY_LOG_RANGE = [-4.1, 1.65] as const;
+/** log10 of g/cm³: hydrogen (0.00009) to hassium (28, predicted). */
+const DENSITY_LOG_RANGE = [-4.1, 1.45] as const;
 
 const scale = (value: number, [min, max]: readonly [number, number]) => (value - min) / (max - min);
 
@@ -222,7 +222,7 @@ export const RAMP_KEYS: Partial<Record<ColorMode, RampKey>> = {
   },
   density: {
     min: '0.00009 g/cm³',
-    max: '40.7 g/cm³',
+    max: '28 g/cm³',
     note: 'Log scale, so gases and metals fit on one bar.',
   },
   year: {

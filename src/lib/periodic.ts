@@ -96,3 +96,18 @@ export function densityInGramsPerCm3(e: ChemicalElement): number | null {
   if (e.density === null) return null;
   return e.densityUnit === 'g/L' ? e.density / 1000 : e.density;
 }
+
+/**
+ * Why some physical values are estimates rather than measurements: nothing from
+ * fermium on has been made in a weighable amount, and astatine and francium have
+ * never been collected in bulk. Null when the values are measured.
+ */
+export function physicalValuesNote(e: ChemicalElement): string | null {
+  if (e.number >= 100) {
+    return `These values are predictions: no one has yet made enough ${e.name.toLowerCase()} to measure them.`;
+  }
+  if (e.number === 85 || e.number === 87) {
+    return `The density is an estimate: ${e.name.toLowerCase()} has never been collected in bulk.`;
+  }
+  return null;
+}

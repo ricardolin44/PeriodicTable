@@ -14,7 +14,7 @@ import {
   parseConfiguration,
   type TemperatureUnit,
 } from '@/lib/format';
-import { CATEGORY_LABELS, type ChemicalElement } from '@/lib/periodic';
+import { CATEGORY_LABELS, physicalValuesNote, type ChemicalElement } from '@/lib/periodic';
 import { UnitToggle } from './Toolbar';
 
 interface ElementDetailsProps {
@@ -73,10 +73,13 @@ function Row({ label, children }: { label: string; children: ReactNode }) {
 function Section({
   title,
   action,
+  note,
   children,
 }: {
   title: string;
   action?: ReactNode;
+  /** A remark shown under the list, such as why its values are estimates. */
+  note?: string | null;
   children: ReactNode;
 }) {
   const id = useId();
@@ -89,6 +92,7 @@ function Section({
         {action}
       </div>
       <dl>{children}</dl>
+      {note && <p className="pt-1 text-xs leading-snug text-subtle">{note}</p>}
     </section>
   );
 }
@@ -177,6 +181,7 @@ export function ElementDetails({
 }: ElementDetailsProps) {
   const color = `var(--cat-${e.category})`;
   const shells = e.shells.join(' · ');
+  const physicalNote = physicalValuesNote(e);
 
   return (
     <article className="flex flex-col">
@@ -284,7 +289,11 @@ export function ElementDetails({
           <Row label="Block">{e.block}</Row>
         </Section>
 
-        <Section title="Physical" action={<UnitToggle unit={unit} onUnit={onUnit} />}>
+        <Section
+          title="Physical"
+          action={<UnitToggle unit={unit} onUnit={onUnit} />}
+          note={physicalNote}
+        >
           <Row label="Melting point">{formatTemperature(e.meltingPoint, unit)}</Row>
           <Row label="Boiling point">{formatTemperature(e.boilingPoint, unit)}</Row>
           <Row label="Density">{formatDensity(e.density, e.densityUnit)}</Row>
