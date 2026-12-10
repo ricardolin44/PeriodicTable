@@ -35,8 +35,9 @@ export const STATE_COLORS = {
   gas: '#FDBA74',
 } as const;
 
-const DARK_TEXT = '#0E0F11';
-const LIGHT_TEXT = '#F8FAFC';
+// Pure black and white: on any fill, the better of the two reaches at least 4.58:1.
+const DARK_TEXT = '#000000';
+const LIGHT_TEXT = '#FFFFFF';
 
 function hexToRgb(hex: string): [number, number, number] {
   return [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16)) as [number, number, number];
@@ -72,7 +73,9 @@ export function readableTextOn(hex: string): string {
     .map(v => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4))
     .reduce((sum, v, i) => sum + v * [0.2126, 0.7152, 0.0722][i], 0);
   // Where dark and light text give equal contrast.
-  return luminance > 0.19 ? DARK_TEXT : LIGHT_TEXT;
+  // Contrast with black is (L + 0.05) / 0.05 and with white 1.05 / (L + 0.05); they are
+  // equal where L + 0.05 = √(1.05 × 0.05).
+  return luminance + 0.05 > Math.sqrt(1.05 * 0.05) ? DARK_TEXT : LIGHT_TEXT;
 }
 
 /* --------------------------------------------------------------- the paint */
@@ -111,7 +114,7 @@ function fillPaint(background: string, short: string, long: string): CellPaint {
     background,
     border: 'transparent',
     foreground: text,
-    secondary: text === DARK_TEXT ? 'rgb(14 15 17 / 0.72)' : 'rgb(248 250 252 / 0.78)',
+    secondary: text,
     short,
     long,
     kind: 'value',
@@ -122,8 +125,8 @@ function emptyPaint(long: string): CellPaint {
   return {
     background: 'rgb(var(--surface-2))',
     border: 'rgb(var(--line))',
-    foreground: 'rgb(var(--subtle))',
-    secondary: 'rgb(var(--subtle))',
+    foreground: 'rgb(var(--muted))',
+    secondary: 'rgb(var(--muted))',
     short: '—',
     long,
     kind: 'value',

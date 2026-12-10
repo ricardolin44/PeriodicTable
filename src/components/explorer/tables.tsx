@@ -238,12 +238,12 @@ export function SidewaysTable(props: TableProps) {
         </div>
 
         {fBlock.map(block => (
-          <section key={block.row} aria-label={block.title} className="flex flex-col gap-2">
-            <h3 className="text-xs font-medium uppercase tracking-wider text-subtle">
+          <div key={block.row} className="flex flex-col gap-2">
+            <h2 className="text-xs font-medium uppercase tracking-wider text-subtle">
               {block.title} · {block.range}
-            </h3>
+            </h2>
             <div className="grid grid-cols-5 gap-1">{block.items.map(item => cell(item))}</div>
-          </section>
+          </div>
         ))}
       </div>
     </div>

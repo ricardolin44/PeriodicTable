@@ -215,11 +215,17 @@ export default function AboutPage() {
                 <dt className="font-semibold">Element photos</dt>
                 <dd className="mt-1 leading-relaxed text-muted">
                   Photos come from{' '}
-                  <a href="https://images-of-elements.com" className="text-accent hover:underline">
+                  <a
+                    href="https://images-of-elements.com"
+                    className="text-accent underline underline-offset-2 hover:decoration-2"
+                  >
                     images-of-elements.com
                   </a>{' '}
                   and{' '}
-                  <a href="https://commons.wikimedia.org" className="text-accent hover:underline">
+                  <a
+                    href="https://commons.wikimedia.org"
+                    className="text-accent underline underline-offset-2 hover:decoration-2"
+                  >
                     Wikimedia Commons
                   </a>
                   . Each one is credited under the photo with its author and licence.
@@ -237,7 +243,10 @@ export default function AboutPage() {
                 <dt className="font-semibold">Source code</dt>
                 <dd className="mt-1 leading-relaxed text-muted">
                   The project is open source on{' '}
-                  <a href={SITE.repoUrl} className="text-accent hover:underline">
+                  <a
+                    href={SITE.repoUrl}
+                    className="text-accent underline underline-offset-2 hover:decoration-2"
+                  >
                     GitHub
                   </a>
                   . Suggestions and fixes are welcome.
