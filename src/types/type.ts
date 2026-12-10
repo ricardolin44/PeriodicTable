@@ -1,31 +1,3 @@
-export type ColorShades = {
-  DEFAULT: string;
-  light: string;
-  dark: string;
-};
-
-export type ColorsType = {
-  periodicBackground: ColorShades;
-  text: ColorShades;
-  alkali: ColorShades;
-  alkaline: ColorShades;
-  transition: ColorShades;
-  basicMetal: ColorShades;
-  nonmetal: ColorShades;
-  semimetal: ColorShades;
-  halogen: ColorShades;
-  nobleGas: ColorShades;
-  lanthanide: ColorShades;
-  actinide: ColorShades;
-  accent: ColorShades;
-  border: ColorShades;
-  metalloid: ColorShades;
-  postTransitionMetal: ColorShades;
-  otherNonmetal: ColorShades;
-  superheavy: ColorShades;
-  unknown: ColorShades;
-};
-
 export interface ElementData {
   name: string;
   appearance: string | null;

@@ -1,5 +1,4 @@
 import type { Config } from 'tailwindcss';
-import { colors as legacyColors, periodicTableColors } from './src/data/predefined/colorConst';
 
 /** Reads an RGB triplet CSS variable so Tailwind opacity modifiers (`bg-fg/10`) keep working. */
 const token = (name: string) => `rgb(var(--${name}) / <alpha-value>)`;
@@ -34,12 +33,6 @@ const config: Config = {
         display: ['var(--font-display)', 'var(--font-sans)', 'ui-sans-serif', 'sans-serif'],
       },
       colors: {
-        // Legacy palette, still used by the old table components until they are rebuilt.
-        ...legacyColors,
-        ...periodicTableColors,
-        primary: '#1a237e',
-        secondary: '#0d47a1',
-
         // Design tokens (see globals.css for the light and dark values).
         bg: token('bg'),
         surface: { DEFAULT: token('surface'), 2: token('surface-2') },
