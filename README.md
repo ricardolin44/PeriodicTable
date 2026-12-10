@@ -2,6 +2,10 @@
 
 An interactive periodic table web application built with Next.js, TypeScript, and Tailwind CSS. This application provides a beautiful and informative way to explore the elements of the periodic table.
 
+**🔗 Live demo: [periodic-table-ochre.vercel.app](https://periodic-table-ochre.vercel.app/periodic-table)**
+
+![Periodic Table Explorer screenshot](screenshot.png)
+
 ## Features
 
 - Interactive periodic table with element cards
@@ -21,8 +25,8 @@ An interactive periodic table web application built with Next.js, TypeScript, an
 
 1. Clone the repository:
 ```bash
-git clone https://github.com/yourusername/periodic-table.git
-cd periodic-table
+git clone https://github.com/ricardolin44/PeriodicTable.git
+cd PeriodicTable
 ```
 
 2. Install dependencies:
@@ -66,6 +70,7 @@ periodic-table/
 - Next.js 14
 - TypeScript
 - Tailwind CSS
+- Three.js / React Three Fiber
 - Framer Motion
 - React
 
@@ -75,4 +80,4 @@ Contributions are welcome! Please feel free to submit a Pull Request.
 
 ## License
 
-This project is licensed under the MIT License - see the LICENSE file for details. 
+This project is licensed under the MIT License.
