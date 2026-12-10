@@ -11,7 +11,7 @@ function PeriodicTablePage() {
   const data: PeriodicTableData = periodicTableData;
   const [selectedElement, setSelectedElement] = useState<ElementData | null>(null);
   return (
-    <div className="bg-periodicBackground-dark min-h-screen w-screen flex flex-col">
+    <div className="bg-periodicBackground-dark min-h-screen w-full flex flex-col">
       <Header />
       <div className="flex flex-grow p-10">
         {/* Periodic Table */}

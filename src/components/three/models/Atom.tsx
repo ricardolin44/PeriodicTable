@@ -1,25 +1,18 @@
 'use client';
 
-import { parseElectronConfiguration } from '@/utils/calculations/elementCard';
 import { ElectronShellGroup, SingleNucleus as Nucleus } from './Atom3DComponents';
 
 interface AtomProps {
-  config: string;
+  /** Electrons per shell, innermost first, e.g. [2, 8, 14, 2] for iron. */
+  shells: number[];
 }
 
-export default function Atom({ config }: AtomProps) {
-  const shells = parseElectronConfiguration(config);
-  const shellEntries = Object.entries(shells);
-
+export default function Atom({ shells }: AtomProps) {
   return (
     <mesh>
       <Nucleus />
-      {shellEntries.map(([shellNumber, electronCount], index) => (
-        <ElectronShellGroup
-          key={shellNumber}
-          radius={1.5 + index * 1}
-          electronCount={electronCount}
-        />
+      {shells.map((electronCount, index) => (
+        <ElectronShellGroup key={index} radius={1.5 + index} electronCount={electronCount} />
       ))}
     </mesh>
   );

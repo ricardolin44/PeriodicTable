@@ -63,7 +63,7 @@ const PeriodicTableCard = (props: PeriodicTableCardProps) => {
                   </div>
                 }
               >
-                <AtomCanvas config={props.selectedElement.electron_configuration} />
+                <AtomCanvas shells={props.selectedElement.shells} />
               </Suspense>
             </div>
             <h2 className="text-3xl font-bold mb-2">{props.selectedElement.name}</h2>

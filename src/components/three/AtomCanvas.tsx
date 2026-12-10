@@ -5,10 +5,10 @@ import { OrbitControls } from '@react-three/drei';
 import Atom from './models/Atom';
 
 interface AtomCanvasProps {
-  config: string;
+  shells: number[];
 }
 
-export default function AtomCanvas({ config }: AtomCanvasProps) {
+export default function AtomCanvas({ shells }: AtomCanvasProps) {
   return (
     <div className="w-[15vw] h-[25vh]">
       <Canvas
@@ -29,7 +29,7 @@ export default function AtomCanvas({ config }: AtomCanvasProps) {
           maxDistance={5000}
           autoRotate={false}
         />
-        <Atom config={config} />
+        <Atom shells={shells} />
       </Canvas>
     </div>
   );
