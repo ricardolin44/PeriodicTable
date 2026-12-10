@@ -1,31 +1,3 @@
-export type ColorShades = {
-  DEFAULT: string;
-  light: string;
-  dark: string;
-};
-
-export type ColorsType = {
-  periodicBackground: ColorShades;
-  text: ColorShades;
-  alkali: ColorShades;
-  alkaline: ColorShades;
-  transition: ColorShades;
-  basicMetal: ColorShades;
-  nonmetal: ColorShades;
-  semimetal: ColorShades;
-  halogen: ColorShades;
-  nobleGas: ColorShades;
-  lanthanide: ColorShades;
-  actinide: ColorShades;
-  accent: ColorShades;
-  border: ColorShades;
-  metalloid: ColorShades;
-  postTransitionMetal: ColorShades;
-  otherNonmetal: ColorShades;
-  superheavy: ColorShades;
-  unknown: ColorShades;
-};
-
 export interface ElementData {
   name: string;
   appearance: string | null;
@@ -77,29 +49,3 @@ export interface ElementData {
 export interface PeriodicTableData {
   [key: string]: ElementData;
 }
-
-type Group = {
-  label: string;
-  row: number;
-  column: number;
-  notation: string;
-};
-
-type Period = {
-  label: string;
-  row: number;
-  column: number;
-};
-
-type Card = {
-  label: string;
-  row: number;
-  column: number;
-  range: string;
-};
-
-export type PeriodicTableLabel = {
-  groups: Group[];
-  periods: Period[];
-  cards: Card[];
-};
