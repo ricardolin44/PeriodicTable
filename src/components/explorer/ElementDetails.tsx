@@ -2,7 +2,7 @@
 
 import { useId, useState, type ReactNode } from 'react';
 import { ChevronLeft, ChevronRight, ExternalLink, X } from 'lucide-react';
-import { OrbitAtom } from '@/components/atom/OrbitAtom';
+import { Atom3D } from '@/components/atom/Atom3D';
 import {
   capitalize,
   configurationParts,
@@ -245,14 +245,9 @@ export function ElementDetails({
       </header>
 
       <div className="flex flex-col gap-6 px-4 py-5 sm:px-5">
-        <div className="grid grid-cols-[minmax(0,9rem)_minmax(0,1fr)] items-center gap-4">
-          <OrbitAtom
-            symbol={e.symbol}
-            shells={e.shells}
-            colorVar={`--cat-${e.category}`}
-            label={`Bohr model of ${e.name}: ${shells} electrons per shell`}
-          />
-          <dl className="flex flex-wrap gap-x-4 gap-y-2 text-sm [&>div]:min-w-[6.5rem] [&_dt]:whitespace-nowrap">
+        <div className="flex flex-col gap-3">
+          <Atom3D element={e} />
+          <dl className="flex flex-wrap gap-x-6 gap-y-2 text-sm [&_dt]:whitespace-nowrap">
             <div>
               <dt className="text-xs text-subtle">Atomic mass</dt>
               <dd className="font-medium tabular-nums">{e.atomicMassLabel}</dd>
@@ -261,7 +256,7 @@ export function ElementDetails({
               <dt className="text-xs text-subtle">State at 25 °C</dt>
               <dd className="font-medium">{e.phase}</dd>
             </div>
-            <div className="basis-full">
+            <div>
               <dt className="text-xs text-subtle">Electrons per shell</dt>
               <dd className="font-medium tabular-nums">{shells}</dd>
             </div>
