@@ -5,14 +5,14 @@ import periodicTableData from '@/data/periodicTableData.json';
 import { ElementData, PeriodicTableData } from '@/types/type';
 import PeriodicTableCard from './components/PeriodicTableCard';
 import PeriodicTable from './components/PeriodicTable';
-import Header from '@/components/Header';
+import { SiteHeader } from '@/components/layout/SiteHeader';
 
 function PeriodicTablePage() {
   const data: PeriodicTableData = periodicTableData;
   const [selectedElement, setSelectedElement] = useState<ElementData | null>(null);
   return (
     <div className="bg-periodicBackground-dark min-h-screen w-full flex flex-col">
-      <Header />
+      <SiteHeader />
       <div className="flex flex-grow p-10">
         {/* Periodic Table */}
         <div className="w-3/4 flex flex-grow justify-center pr-8">
