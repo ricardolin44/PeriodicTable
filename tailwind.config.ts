@@ -59,9 +59,13 @@ const config: Config = {
           from: { opacity: '0', transform: 'translateY(12px)' },
           to: { opacity: '1', transform: 'translateY(0)' },
         },
+        'sheet-up': { from: { transform: 'translateY(100%)' } },
+        'drawer-in': { from: { transform: 'translateX(100%)' } },
       },
       animation: {
         'fade-up': 'fade-up 0.6s ease-out both',
+        'sheet-up': 'sheet-up 0.28s cubic-bezier(0.32, 0.72, 0, 1)',
+        'drawer-in': 'drawer-in 0.28s cubic-bezier(0.32, 0.72, 0, 1)',
       },
     },
   },

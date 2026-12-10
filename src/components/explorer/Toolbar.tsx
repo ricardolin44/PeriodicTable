@@ -135,6 +135,48 @@ export function ModePicker({ mode, onMode, className }: ModePickerProps) {
 
 /* ---------------------------------------------------------- temperature */
 
+/** K, °C or °F. Shared by the toolbar and the element details. */
+export function UnitToggle({
+  unit,
+  onUnit,
+  className,
+}: {
+  unit: TemperatureUnit;
+  onUnit: (unit: TemperatureUnit) => void;
+  className?: string;
+}) {
+  const id = useId();
+  return (
+    <>
+      <span id={id} className="sr-only">
+        Temperature unit
+      </span>
+      <div
+        role="group"
+        aria-labelledby={id}
+        className={cn('flex rounded-md bg-surface-2 p-0.5', className)}
+      >
+        {TEMPERATURE_UNITS.map(u => (
+          <button
+            key={u}
+            type="button"
+            aria-pressed={u === unit}
+            onClick={() => onUnit(u)}
+            className={cn(
+              'h-7 min-w-[2.25rem] rounded px-1.5 text-xs font-medium transition-colors',
+              u === unit
+                ? 'bg-surface text-fg shadow-sm ring-1 ring-line'
+                : 'text-muted hover:text-fg'
+            )}
+          >
+            {u}
+          </button>
+        ))}
+      </div>
+    </>
+  );
+}
+
 interface TemperatureControlProps {
   kelvin: number;
   unit: TemperatureUnit;
@@ -151,7 +193,6 @@ export function TemperatureControl({
   className,
 }: TemperatureControlProps) {
   const id = useId();
-  const unitsId = useId();
   const text = formatTemperature(kelvin, unit, 0);
 
   return (
@@ -171,31 +212,7 @@ export function TemperatureControl({
               Room temp
             </button>
           )}
-          <span id={unitsId} className="sr-only">
-            Temperature unit
-          </span>
-          <div
-            role="group"
-            aria-labelledby={unitsId}
-            className="flex rounded-md bg-surface-2 p-0.5"
-          >
-            {TEMPERATURE_UNITS.map(u => (
-              <button
-                key={u}
-                type="button"
-                aria-pressed={u === unit}
-                onClick={() => onUnit(u)}
-                className={cn(
-                  'h-7 min-w-[2.25rem] rounded px-1.5 text-xs font-medium transition-colors',
-                  u === unit
-                    ? 'bg-surface text-fg shadow-sm ring-1 ring-line'
-                    : 'text-muted hover:text-fg'
-                )}
-              >
-                {u}
-              </button>
-            ))}
-          </div>
+          <UnitToggle unit={unit} onUnit={onUnit} />
         </div>
       </div>
       <div className="flex h-9 items-center gap-2">

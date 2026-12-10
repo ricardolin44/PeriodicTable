@@ -37,3 +37,29 @@ export function capitalize(text: string | null): string {
   if (!text) return NO_VALUE;
   return text.charAt(0).toUpperCase() + text.slice(1);
 }
+
+/** "[Ar] 3d6 4s2". The data marks predicted configurations with a leading "*". */
+export function parseConfiguration(semantic: string): { text: string; predicted: boolean } {
+  const predicted = semantic.startsWith('*');
+  return { text: semantic.replace(/^\*/, ''), predicted };
+}
+
+/** Splits "[Ar] 3d6 4s2" into text and superscript parts: "[Ar] 3d", "6", " 4s", "2". */
+export function configurationParts(text: string): { text: string; sup: boolean }[] {
+  return text
+    .split(/(?<=[spdf])(\d+)/)
+    .filter(Boolean)
+    .map((part, i) => ({ text: part, sup: i % 2 === 1 }));
+}
+
+/** Uses a true minus sign, e.g. "−2, −1, 1, 2". */
+export function formatSigned(text: string | null): string {
+  if (!text) return NO_VALUE;
+  return text.replace(/-/g, '−');
+}
+
+/** "1735 · Georg Brandt", or "Ancient · Middle East". */
+export function formatDiscovery(year: number | string | null, by: string | null): string {
+  const parts = [year, by].filter(part => part !== null && part !== '');
+  return parts.length ? parts.join(' · ') : NO_VALUE;
+}

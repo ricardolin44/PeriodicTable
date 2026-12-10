@@ -218,7 +218,11 @@ export default function AboutPage() {
                   <a href="https://images-of-elements.com" className="text-accent hover:underline">
                     images-of-elements.com
                   </a>{' '}
-                  under CC BY 3.0, credited under each photo.
+                  and{' '}
+                  <a href="https://commons.wikimedia.org" className="text-accent hover:underline">
+                    Wikimedia Commons
+                  </a>
+                  . Each one is credited under the photo with its author and licence.
                 </dd>
               </div>
               <div>
