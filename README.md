@@ -4,6 +4,8 @@ An interactive periodic table that works the same on a phone, a tablet or a wide
 
 **🔗 Live demo: [periodic-table-ochre.vercel.app](https://periodic-table-ochre.vercel.app/periodic-table)**
 
+_Redesigned in 2026 with [Claude Code](https://claude.com/claude-code)._
+
 ![The table in dark mode on a desktop, with iron selected and its 3D atom in the side panel](docs/screenshot-desktop.png)
 
 <p align="center">
