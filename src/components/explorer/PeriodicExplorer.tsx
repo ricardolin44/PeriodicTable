@@ -65,8 +65,6 @@ export function PeriodicExplorer({ elements, initialSelected = 26 }: PeriodicExp
   const rootRef = useRef<HTMLDivElement>(null);
   const searchRef = useRef<HTMLInputElement>(null);
   const panelRef = useRef<HTMLElement>(null);
-  const selectedRef = useRef(selected);
-  selectedRef.current = selected;
 
   const indexByNumber = useMemo(() => new Map(elements.map((e, i) => [e.number, i])), [elements]);
 
@@ -113,8 +111,8 @@ export function PeriodicExplorer({ elements, initialSelected = 26 }: PeriodicExp
   const closeDetails = useCallback(() => {
     setDetailsOpen(false);
     // On phones the dialog hands focus back to the "Details" button by itself.
-    if (matches(TABLET)) requestAnimationFrame(() => focusCell(selectedRef.current));
-  }, [focusCell]);
+    if (matches(TABLET)) requestAnimationFrame(() => focusCell(selected));
+  }, [focusCell, selected]);
 
   // A newly chosen element starts at the top of its details.
   useEffect(() => {

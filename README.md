@@ -40,7 +40,7 @@ An interactive periodic table that works the same on a phone, a tablet or a wide
 
 ### Prerequisites
 
-- Node.js 18.17 or later
+- Node.js 20.9 or later
 - npm 9 or later
 
 ### Installation
@@ -113,7 +113,7 @@ src/
 
 ## Built with
 
-- [Next.js 14](https://nextjs.org) (App Router) and React 18
+- [Next.js 16](https://nextjs.org) (App Router) and React 19
 - TypeScript
 - [Tailwind CSS](https://tailwindcss.com)
 - [three.js](https://threejs.org) with [React Three Fiber](https://docs.pmnd.rs/react-three-fiber)

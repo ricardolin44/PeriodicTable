@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useLayoutEffect, useMemo, useRef } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, type RefObject } from 'react';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { Euler, Group, InstancedMesh, Matrix4, Quaternion, Vector3 } from 'three';
 import { atomLayout, fitDistance, nucleonPacking, protonSlots, type AtomLayout } from './atomModel';
@@ -36,7 +36,7 @@ interface View {
 }
 
 /** Rotate the atom by dragging. Touch only turns it sideways, so vertical swipes still scroll. */
-function useDragToRotate(view: React.MutableRefObject<View>) {
+function useDragToRotate(view: RefObject<View>) {
   const gl = useThree(state => state.gl);
   const invalidate = useThree(state => state.invalidate);
 
@@ -149,13 +149,13 @@ function Shell({
   shell,
   electronRadius,
   colors,
-  spinners,
+  spinnersRef,
   index,
 }: {
   shell: AtomLayout['shells'][number];
   electronRadius: number;
   colors: AtomColors;
-  spinners: React.MutableRefObject<(Group | null)[]>;
+  spinnersRef: RefObject<(Group | null)[]>;
   index: number;
 }) {
   const tilt = useMemo(
@@ -175,7 +175,7 @@ function Shell({
       </mesh>
       <group
         ref={group => {
-          spinners.current[index] = group;
+          spinnersRef.current[index] = group;
         }}
         rotation-y={index * 0.7}
       >
@@ -253,7 +253,7 @@ function Atom({ shells, protons, neutrons, colors, playing }: Omit<AtomSceneProp
             shell={shell}
             electronRadius={layout.electronRadius}
             colors={colors}
-            spinners={spinners}
+            spinnersRef={spinners}
           />
         ))}
       </group>
@@ -273,8 +273,9 @@ export default function AtomScene({ onReady, ...props }: AtomSceneProps) {
       style={{ touchAction: 'pan-y', cursor: 'grab' }}
       onCreated={() => onReady?.()}
     >
-      <ambientLight intensity={0.6} />
-      <directionalLight position={[-2, 3, 4]} intensity={1.5} />
+      {/* three.js r155 stopped scaling light intensities by π; these keep the earlier brightness. */}
+      <ambientLight intensity={0.6 * Math.PI} />
+      <directionalLight position={[-2, 3, 4]} intensity={1.5 * Math.PI} />
       <Atom {...props} />
     </Canvas>
   );
