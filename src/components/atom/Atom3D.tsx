@@ -66,6 +66,9 @@ export function Atom3D({ element, className }: { element: ChemicalElement; class
 
   useEffect(() => {
     const query = window.matchMedia(REDUCED_MOTION);
+    // The motion setting only exists in the browser, so it is read after hydration;
+    // the server always renders the playing state.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setPlaying(pausedByVisitor === null ? !query.matches : !pausedByVisitor);
     const onChange = () => {
       if (query.matches) setPlaying(false);
